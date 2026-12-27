@@ -24,15 +24,22 @@ what you learn. This repo is public: no keys, no contact details, nothing from a
 
 ## Gotchas
 
-Reproduced on Blood 0.0.23, Linux x86_64, 26 Dec 2026, unless a line says otherwise.
+Reproduced on Blood 0.0.24, Linux x86_64, 27 Dec 2026, unless a line says otherwise.
 
 ### Setup and versions
 
-- **`path cannot be verified` on a new machine or in CI:** Blood's own packages, such as `tls` and
+- **`is not cached` or `path cannot be verified` on a new machine or in CI:** Blood's own packages, such as `tls` and
   `bsqlite`, have to be downloaded once, also with a `package.lock`. Run `blood pkg fetch` before
   `blood check`.
 - **A project pinned to an older Blood is refused.** Raise `toolchain` in `package.blood`, run
-  `blood pkg lock`, then all tests.
+  `blood pkg update`, then all tests. To build it as it is, keep the old version installed and set
+  `BLOOD_TOOLCHAIN=0.0.23`.
+- **`exceeds its package.blood edge: the ref pin`** right after an update: an older `blood` is still
+  running, for example through `~/.blood/bin`. Check with `blood --version`, then switch with
+  `blood toolchain default 0.0.24`.
+- **From 0.0.23 to 0.0.24:** four of our projects needed new pins and a new lock file, and no code
+  change. The release announcement warns that 0.0.24 can wrongly report `view_escapes` for a `?`
+  inside a loop. We didn't run into it.
 - **Rebuild what 0.0.21 or 0.0.22 built.** They could compile nested loops over pairs wrongly
   (#4872 in the release notes, not reproduced here).
 - **In CI, pin the release and its SHA-256.** Example: the workflow of
@@ -56,6 +63,8 @@ Reproduced on Blood 0.0.23, Linux x86_64, 26 Dec 2026, unless a line says otherw
 
 ### Network
 
+Seen on 0.0.23, not tried again on 0.0.24.
+
 - **The HTTP client refuses private addresses,** and `198.18.0.0/15` is one of them. Some VMs and
   VPNs answer every name with such an address, so even `api.github.com` fails there.
 - **It doesn't read `HTTPS_PROXY`.** Behind a proxy it connects directly, or not at all.
@@ -69,12 +78,14 @@ Reproduced on Blood 0.0.23, Linux x86_64, 26 Dec 2026, unless a line says otherw
 
 - **A locked database fails at once** with `Error.Busy`, and `Database.open` itself can be the call that
   fails. `set_busy_timeout` needs an open database, so it comes too late for that. Try the whole
-  open and read again, with a short pause. Six programs that open one WAL file at the same moment
-  are enough: 138 of 900 opens failed.
+  open and read again, with a short pause. Six programs that keep opening one WAL file are enough:
+  about 4 of 10 opens failed.
 - It reads a database that SQLite is writing to in WAL mode. Tests can use one in memory:
   `provide { std.sys.MemFs, std.sys.Clock.Test }`.
 
 ### Model checks (`verify`)
+
+The last one was tried on 0.0.24, the first two on 0.0.23.
 
 - **"Bounded" isn't proved.** At `max_states` the search just ends. `assert_proved()` fails then, so
   use it rather than looking for the absence of an error.

@@ -5,7 +5,7 @@ Site: https://ngmisl.github.io/awesome-blood/ Skill: https://ngmisl.github.io/aw
 
 ## Verdict: test tools, experiment with the language, no production
 
-Known: Blood is live, checked 26 Dec 2026: compiler, stdlib, pkg, apps and skills source public in anomalyco/blood (dev branch, MIT), blood 0.0.23 installed and tested here. Pre-alpha, no back-compat before 1.0, crypto/TLS unaudited, do not use in production. Ensures are runtime traps, not proofs. Blood's own security policy says its ownership checker still accepts some unsafe programs. That decides production: no. Testing five drop-in tools in a sandbox is cheap, and so is a small program.
+Known: Blood is live, checked 27 Dec 2026: compiler, stdlib, pkg, apps and skills source public in anomalyco/blood (dev branch, MIT), blood 0.0.24 installed and tested here. Pre-alpha, no back-compat before 1.0, crypto/TLS unaudited, do not use in production. Ensures are runtime traps, not proofs. Blood's own security policy says its ownership checker still accepts some unsafe programs. That decides production: no. Testing five drop-in tools in a sandbox is cheap, and so is a small program.
 
 Revisit trigger met: compiler, stdlib and language reference are public, and a first program is written (the llm-honeypot sinkhole). Still open: audit the unsafe code in the stdlib, reproduce bgrep bench.
 
@@ -22,7 +22,7 @@ Revisit trigger met: compiler, stdlib and language reference are public, and a f
 
 ## Risks
 - Claims unaudited, benchmark hardware M5 Max, warm medians, losses exist.
-- Single vendor, API will move. 0.0.23 refuses projects pinned to an older version.
+- Single vendor, API will move. 0.0.24 refuses projects pinned to an older version.
 - 0.0.21 and 0.0.22 could miscompile some loops, fixed in 0.0.23. Rebuild what they built.
 - Drop-in parity gaps: encodings, PCRE scope, niche flags.
 
