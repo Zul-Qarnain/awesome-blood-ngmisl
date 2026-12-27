@@ -2,9 +2,9 @@
 
 Use when evaluating Blood language, bgrep/bfd/bdu/bjq/bawk, awesome-blood. Site: https://ngmisl.github.io/awesome-blood/ Playbook: https://ngmisl.github.io/awesome-blood/playbook.md
 
-## Standing verdict (checked 26 Dec 2026)
+## Standing verdict (checked 27 Dec 2027)
 
-Blood live pre-alpha, experiments only. Blood is live, checked 26 Dec 2026: compiler, stdlib, pkg, apps and skills source public in anomalyco/blood (dev branch, MIT), blood 0.0.23 installed and tested here. Pre-alpha, no back-compat before 1.0, crypto/TLS unaudited, do not use in production. Ensures are runtime traps, not proofs. Blood's own security policy says its ownership checker still accepts some unsafe programs. Audit zero-unsafe and crypto claims.
+Blood live pre-alpha, experiments only. Blood is live, checked 27 Dec 2026: compiler, stdlib, pkg, apps and skills source public in anomalyco/blood (dev branch, MIT), blood 0.0.25 installed and tested here. Pre-alpha, no back-compat before 1.0, crypto/TLS unaudited, do not use in production. Ensures are runtime traps, not proofs. Blood's own security policy says its ownership checker still accepts some unsafe programs. Audit zero-unsafe and crypto claims.
 
 ## Rules
 - Fit screen before verdict: cost, where it runs, what it displaces, default access safety. Read install scripts before curl-to-shell.

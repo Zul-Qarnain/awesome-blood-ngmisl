@@ -1,9 +1,9 @@
 # Awesome Blood
 
 [![Latest Blood version](https://img.shields.io/github/v/tag/anomalyco/blood?filter=v*&sort=semver&label=latest%20Blood&color=7a1f2b)](https://github.com/anomalyco/blood/releases)
-[![Tested with Blood 0.0.23](https://img.shields.io/badge/tested%20with-Blood%200.0.23-2a9d8f)](https://github.com/ngmisl/llm-honeypot/actions)
+[![Tested with Blood 0.0.25](https://img.shields.io/badge/tested%20with-Blood%200.0.25-2a9d8f)](https://github.com/ngmisl/llm-honeypot/actions)
 [![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange)](#verdict)
-[![Crypto and TLS: unaudited](https://img.shields.io/badge/crypto%20%26%20TLS-unaudited-red)](https://github.com/anomalyco/blood/blob/v0.0.23/.github/SECURITY.md)
+[![Crypto and TLS: unaudited](https://img.shields.io/badge/crypto%20%26%20TLS-unaudited-red)](https://github.com/anomalyco/blood/blob/v0.0.25/.github/SECURITY.md)
 [![Site](https://img.shields.io/website?url=https%3A%2F%2Fngmisl.github.io%2Fawesome-blood%2F&label=site&up_message=live&down_message=down)](https://ngmisl.github.io/awesome-blood/)
 [![List last updated](https://img.shields.io/github/last-commit/ngmisl/awesome-blood?label=list%20updated)](https://github.com/ngmisl/awesome-blood/commits/master)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
@@ -12,7 +12,7 @@ Curated resources for [Blood](https://blood-lang.org/), a memory-safe,
 pre-alpha systems language with refinement types, typed effects,
 value semantics, no garbage collector, native and wasm targets.
 
-Status, read first: Blood is live, checked 26 Dec 2026: compiler, stdlib, pkg, apps and skills source public in anomalyco/blood (dev branch, MIT), blood 0.0.23 installed and tested here. Pre-alpha, no back-compat before 1.0, crypto/TLS unaudited, do not use in production. Ensures are runtime traps, not proofs. Blood's own security policy says its ownership checker still accepts some unsafe programs.
+Status, read first: Blood is live, checked 27 Dec 2026: compiler, stdlib, pkg, apps and skills source public in anomalyco/blood (dev branch, MIT), blood 0.0.25 installed and tested here. Pre-alpha, no back-compat before 1.0, crypto/TLS unaudited, do not use in production. Ensures are runtime traps, not proofs. Blood's own security policy says its ownership checker still accepts some unsafe programs.
 This list exists so claims, tools and limits are tracked honestly.
 No invented projects. Checked 25 Dec 2026.
 
@@ -21,7 +21,7 @@ No invented projects. Checked 25 Dec 2026.
 - [blood-lang.org](https://blood-lang.org/) - site, tools, benchmarks.
 - [anomalyco/blood](https://github.com/anomalyco/blood) - official repo,
   MIT, created 12 Dec 2026. Compiler, std, pkg, apps, skills public
-  on dev branch, checked 26 Dec 2026. Pre-alpha, blood 0.0.23 live.
+  on dev branch, checked 27 Dec 2026. Pre-alpha, blood 0.0.25 live.
 - [bgrep](https://blood-lang.org/bgrep) - ripgrep-compatible search,
   detailed benchmarks, limits and verify commands.
 
@@ -39,11 +39,11 @@ Read any curl-to-shell script before running it.
 
 ## Claims, labelled vendor claims until audited
 
-- Zero unsafe: true for the five tools' own code in 0.0.23 by text
+- Zero unsafe: true for the five tools' own code in 0.0.25 by text
   search, not by audit. Not for the stdlib: `std.Unsafe` exists, and
   std, the compiler and local `ffi` packages can use it. Downloaded
   packages can't. See Blood's
-  [security policy](https://github.com/anomalyco/blood/blob/v0.0.23/.github/SECURITY.md).
+  [security policy](https://github.com/anomalyco/blood/blob/v0.0.25/.github/SECURITY.md).
 - Refinement types prove bounds at compile time.
 - Typed effects: functions declare services used (Fs, Net, Tasks,
   Arena) and errors they can fail with (needs / fails).

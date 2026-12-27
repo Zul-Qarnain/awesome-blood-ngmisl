@@ -24,18 +24,26 @@ what you learn. This repo is public: no keys, no contact details, nothing from a
 
 ## Gotchas
 
-Reproduced on Blood 0.0.23, Linux x86_64, 26 Dec 2026, unless a line says otherwise.
+Reproduced on Blood 0.0.25, Linux x86_64, 27 Dec 2026, unless a line says otherwise.
 
 ### Setup and versions
 
-- **`path cannot be verified` on a new machine or in CI:** Blood's own packages, such as `tls` and
-  `bsqlite`, have to be downloaded once, also with a `package.lock`. Run `blood pkg fetch` before
-  `blood check`.
-- **A project pinned to an older Blood is refused.** Raise `toolchain` in `package.blood`, run
-  `blood pkg lock`, then all tests.
+- **`needs blood pkg lock`, `is not cached` or `path cannot be verified`** on a new machine or in CI:
+  Blood's own packages, such as `tls` and `bsqlite`, have to be downloaded first. Run
+  `blood pkg update` before `blood check`.
+- **To follow the latest Blood, don't pin it.** Leave `toolchain` out of `package.blood` and
+  `package.lock` out of git, and run `blood pkg update` before each build. A word like `latest` is no
+  valid `toolchain`. The price: a new release can break the build without a change of yours.
+- **`exceeds its package.blood edge: the ref pin`** means that `package.lock` is from another Blood
+  release than the one running. Look at `blood --version`, then run `blood pkg update`.
+- **A pin that is too old is refused.** 0.0.25 refuses 0.0.23 and still accepts 0.0.24. To build such a
+  project as it is, keep the old version installed and set `BLOOD_TOOLCHAIN=0.0.23`.
+- **Skip 0.0.24.** It can wrongly report `view_escapes` for a `?` inside a loop, and 0.0.25 fixes that
+  (by the release notes, we didn't run into it). From 0.0.23 to 0.0.25 our projects needed no code change.
 - **Rebuild what 0.0.21 or 0.0.22 built.** They could compile nested loops over pairs wrongly
   (#4872 in the release notes, not reproduced here).
-- **In CI, pin the release and its SHA-256.** Example: the workflow of
+- **In CI, use Blood's own installer.** It takes the latest release and checks it against the
+  checksums of that release. Example: the workflow of
   [llm-honeypot](https://github.com/ngmisl/llm-honeypot/blob/main/.github/workflows/ci.yml).
 
 ### Language
@@ -56,6 +64,8 @@ Reproduced on Blood 0.0.23, Linux x86_64, 26 Dec 2026, unless a line says otherw
 
 ### Network
 
+Seen on 0.0.23, not tried again on 0.0.25.
+
 - **The HTTP client refuses private addresses,** and `198.18.0.0/15` is one of them. Some VMs and
   VPNs answer every name with such an address, so even `api.github.com` fails there.
 - **It doesn't read `HTTPS_PROXY`.** Behind a proxy it connects directly, or not at all.
@@ -69,12 +79,14 @@ Reproduced on Blood 0.0.23, Linux x86_64, 26 Dec 2026, unless a line says otherw
 
 - **A locked database fails at once** with `Error.Busy`, and `Database.open` itself can be the call that
   fails. `set_busy_timeout` needs an open database, so it comes too late for that. Try the whole
-  open and read again, with a short pause. Six programs that open one WAL file at the same moment
-  are enough: 138 of 900 opens failed.
+  open and read again, with a short pause. Six programs that keep opening one WAL file are enough:
+  about 4 of 10 opens failed.
 - It reads a database that SQLite is writing to in WAL mode. Tests can use one in memory:
   `provide { std.sys.MemFs, std.sys.Clock.Test }`.
 
 ### Model checks (`verify`)
+
+The last one was tried on 0.0.25, the first two on 0.0.23.
 
 - **"Bounded" isn't proved.** At `max_states` the search just ends. `assert_proved()` fails then, so
   use it rather than looking for the absence of an error.
