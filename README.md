@@ -75,8 +75,8 @@ Read any curl-to-shell script before running it.
   written in Blood that posts GitHub repository updates to a Cordn
   chat. This list's own updates land in the Awesome Blood channel.
   Git and the official Cordn client do the network and encryption
-  work, Blood does the logic. Blood 0.0.23, tests 14/14, running
-  here as a systemd service since 26 Dec 2026.
+  work, Blood does the logic. Blood 0.0.25, tests 14/14, running
+  here since 26 Dec 2026.
 
 ## Community
 
