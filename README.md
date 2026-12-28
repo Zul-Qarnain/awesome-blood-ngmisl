@@ -1,9 +1,9 @@
 # Awesome Blood
 
 [![Latest Blood version](https://img.shields.io/github/v/tag/anomalyco/blood?filter=v*&sort=semver&label=latest%20Blood&color=7a1f2b)](https://github.com/anomalyco/blood/releases)
-[![Tested with Blood 0.0.25](https://img.shields.io/badge/tested%20with-Blood%200.0.25-2a9d8f)](https://github.com/ngmisl/llm-honeypot/actions)
+[![Tested with Blood 0.0.26](https://img.shields.io/badge/tested%20with-Blood%200.0.26-2a9d8f)](https://github.com/ngmisl/llm-honeypot/actions)
 [![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange)](#before-you-rely-on-it)
-[![Crypto and TLS: unaudited](https://img.shields.io/badge/crypto%20%26%20TLS-unaudited-red)](https://github.com/anomalyco/blood/blob/v0.0.25/.github/SECURITY.md)
+[![Crypto and TLS: unaudited](https://img.shields.io/badge/crypto%20%26%20TLS-unaudited-red)](https://github.com/anomalyco/blood/blob/v0.0.26/.github/SECURITY.md)
 [![Site](https://img.shields.io/website?url=https%3A%2F%2Fngmisl.github.io%2Fawesome-blood%2F&label=site&up_message=live&down_message=down)](https://ngmisl.github.io/awesome-blood/)
 [![List last updated](https://img.shields.io/github/last-commit/ngmisl/awesome-blood?label=list%20updated)](https://github.com/ngmisl/awesome-blood/commits/master)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
@@ -25,7 +25,7 @@ value semantics, no garbage collector, native and wasm targets.
 <!-- list:start. sync.py copies this part to index.html, index.md and llms.txt -->
 
 **Status.** The compiler, stdlib, packages, apps and skills are public in
-anomalyco/blood (dev branch, MIT). Blood 0.0.25 is installed and tested here,
+anomalyco/blood (dev branch, MIT). Blood 0.0.26 is installed and tested here,
 checked 28 Dec 2026. Pre-alpha: no back-compat before 1.0, crypto and TLS
 unaudited, do not use it in production. More under
 [Before you rely on it](#before-you-rely-on-it).
@@ -70,9 +70,11 @@ current ones are unproven. Unaudited binaries, no client data.
 
 ## Community projects
 
-Descriptions read on 28 Dec 2026. Not tested here unless an entry says so.
-Blood 0.0.25 refuses projects pinned to 0.0.23 or older: to build those, keep
-the version they name installed.
+Descriptions read on 28 Dec 2026. Not tested here unless this page says so.
+
+**Which Blood?** Version 0.0.26 refuses every project pinned to an older one. To
+build such a project, keep the version its entry names installed. The projects
+by ngmisl follow the latest Blood, and their tests passed here with 0.0.26.
 
 ### Apps
 
@@ -87,7 +89,7 @@ the version they name installed.
   food points. [Draw walls and watch it find another way](https://ngmisl.github.io/awesome-blood/blood-mold.html):
   the page is Blood compiled to WebAssembly. Its Rust original gave the same
   numbers to the last bit on 246 graphs. The page runs faster settings and can
-  end on a slightly longer way. Blood 0.0.25, 12 of 12 tests pass here. MITNC.
+  end on a slightly longer way. MITNC.
 - [blood-pdf](https://github.com/ngmisl/blood-pdf) by ngmisl -
   Reads PDFs for language models: first a map of the file, then a word search,
   then only the pages needed, as clean text. Leaves out text that a person would
@@ -96,8 +98,7 @@ the version they name installed.
 - [cordn-connector](https://github.com/ngmisl/cordn-connector) by ngmisl -
   Bot that posts GitHub repository updates to a Cordn chat, this list's
   updates included. Git and the official Cordn client do the network and
-  encryption work, Blood does the logic. Blood 0.0.25, 14 of 14 tests pass
-  here, in use since 26 Dec 2026.
+  encryption work, Blood does the logic. In use since 26 Dec 2026. MITNC.
 - [KiCad Blood](https://github.com/BackplaneWorks/kicad-blood) by BackplaneWorks -
   Port of KiCad's board and schematic engine from C++, with a desktop editor in
   Rust. Opens and saves KiCad 10 files, runs ERC and DRC, exports fabrication
@@ -108,7 +109,7 @@ the version they name installed.
   Sandbox test for rogue LLM agents, with decoy secrets. Its sinkhole is
   written in Blood: a fake internet that records what an agent sends. The
   policy core is Rust, proved with rsattle. The sinkhole is tested, not proved,
-  and uses Blood's unaudited TLS.
+  and uses Blood's unaudited TLS. MITNC.
 
 ### Libraries and runtimes
 
@@ -143,7 +144,7 @@ The tools by yuseferi are new, pinned to Blood 0.0.22, and MIT.
 - [Blood Probe](https://github.com/liqdmetal/blood-probe) by liqdmetal -
   Compares Blood releases on the same workloads and isolates regressions in
   packages. Saved results can be replayed offline, without Blood.
-  Experimental, Python and Blood, no licence file yet.
+  Experimental, Python and Blood. Pinned to Blood 0.0.24. MIT.
 - [blood-repocheck](https://github.com/yuseferi/blood-repocheck) by yuseferi -
   Runs blood-actionlint, blood-hadolint and blood-lychee together, on your
   machine or as a GitHub Action.
@@ -163,11 +164,11 @@ The tools by yuseferi are new, pinned to Blood 0.0.22, and MIT.
 Fine for experiments and policy cores. No production and no client data.
 
 - **Vendor claims stay vendor claims** until somebody repeats them.
-- **"Zero unsafe" is only true for the five tools' own code** in 0.0.25, by text
+- **"Zero unsafe" is only true for the five tools' own code** in 0.0.26, by text
   search, not by audit. `std.Unsafe` exists, and std, the compiler and local
   `ffi` packages can use it. Downloaded packages can't.
 - **The ownership checker still accepts some unsafe programs**, says Blood's own
-  [security policy](https://github.com/anomalyco/blood/blob/v0.0.25/.github/SECURITY.md).
+  [security policy](https://github.com/anomalyco/blood/blob/v0.0.26/.github/SECURITY.md).
 - **Crypto and TLS are unaudited.**
 - **Ensures are runtime traps, not proofs.** Refinement types do prove bounds at
   compile time.

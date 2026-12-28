@@ -17,7 +17,7 @@ what you learn. This repo is public: no keys, no contact details, nothing from a
 - A pull request only has to change `README.md`. After the merge, read the project, put the entry into
   its group in alphabetical order, name its author, limits, Blood version and licence, and run `sync.py`.
 - `ai-agent-instructions.md`, `skill.md` and `playbook.md` point to that list and hold no copy of it. After a
-  Blood update, search the whole folder for the old version: `git grep -n '0\.0\.25'`.
+  Blood update, search the whole folder for the old version: `git grep -n '0\.0\.26'`.
 - Set the dates in `sitemap.xml`, and "checked" at the top of `index.html`.
 - `blood-mold.html` is a copy of `page/index.html` from [blood-mold](https://github.com/ngmisl/blood-mold),
   under that project's licence (MITNC). Change it there and copy it here.
@@ -29,7 +29,7 @@ what you learn. This repo is public: no keys, no contact details, nothing from a
 
 ## Gotchas
 
-Reproduced on Blood 0.0.25, Linux x86_64, 27 Dec 2026, unless a line says otherwise.
+Reproduced on Blood 0.0.26, Linux x86_64, 28 Dec 2026, unless a line says otherwise.
 
 ### Setup and versions
 
@@ -41,10 +41,10 @@ Reproduced on Blood 0.0.25, Linux x86_64, 27 Dec 2026, unless a line says otherw
   valid `toolchain`. The price: a new release can break the build without a change of yours.
 - **`exceeds its package.blood edge: the ref pin`** means that `package.lock` is from another Blood
   release than the one running. Look at `blood --version`, then run `blood pkg update`.
-- **A pin that is too old is refused.** 0.0.25 refuses 0.0.23 and still accepts 0.0.24. To build such a
-  project as it is, keep the old version installed and set `BLOOD_TOOLCHAIN=0.0.23`.
+- **An older pin is refused.** 0.0.26 refuses even 0.0.25. To build such a project as it is, install the
+  version it names with `blood toolchain install 0.0.25` and set `BLOOD_TOOLCHAIN=0.0.25`.
 - **Skip 0.0.24.** It can wrongly report `view_escapes` for a `?` inside a loop, and 0.0.25 fixes that
-  (by the release notes, we didn't run into it). From 0.0.23 to 0.0.25 our projects needed no code change.
+  (by the release notes, we didn't run into it). From 0.0.23 to 0.0.26 our projects needed no code change.
 - **Rebuild what 0.0.21 or 0.0.22 built.** They could compile nested loops over pairs wrongly
   (#4872 in the release notes, not reproduced here).
 - **In CI, use Blood's own installer.** It takes the latest release and checks it against the
@@ -53,6 +53,9 @@ Reproduced on Blood 0.0.25, Linux x86_64, 27 Dec 2026, unless a line says otherw
 
 ### Language
 
+- **`{ NAME }` in a pattern is always a new variable since 0.0.26,** even if a `const NAME` exists.
+  `if job is .Run { LIMIT } { … }` was a comparison on 0.0.25 and is now true for every `.Run`, without a
+  warning. Write `{ LIMIT: LIMIT }` to compare. Search for capitals in patterns before you update.
 - **`.None` alone has no type:** `let x = .None` is refused. Write `let x: Option<str> = .None`.
 - **`a ?? ""` borrows from `a`.** To keep the result, write `(a ?? "").clone()`.
 - **`Vec` has no `concat`.** Use `push` in a loop, or `append_move`.
@@ -69,7 +72,8 @@ Reproduced on Blood 0.0.25, Linux x86_64, 27 Dec 2026, unless a line says otherw
 
 ### Network
 
-Seen on 0.0.23, not tried again on 0.0.25.
+Seen on 0.0.23, not tried again. The sources of 0.0.26 still refuse these addresses and don't mention
+`HTTPS_PROXY`.
 
 - **The HTTP client refuses private addresses,** and `198.18.0.0/15` is one of them. Some VMs and
   VPNs answer every name with such an address, so even `api.github.com` fails there.
@@ -85,13 +89,13 @@ Seen on 0.0.23, not tried again on 0.0.25.
 - **A locked database fails at once** with `Error.Busy`, and `Database.open` itself can be the call that
   fails. `set_busy_timeout` needs an open database, so it comes too late for that. Try the whole
   open and read again, with a short pause. Six programs that keep opening one WAL file are enough:
-  about 4 of 10 opens failed.
+  about a quarter of the opens failed, on 0.0.25 it was 4 of 10.
 - It reads a database that SQLite is writing to in WAL mode. Tests can use one in memory:
   `provide { std.sys.MemFs, std.sys.Clock.Test }`.
 
 ### Model checks (`verify`)
 
-The last one was tried on 0.0.25, the first two on 0.0.23.
+The last one was tried on 0.0.26, the first two on 0.0.23.
 
 - **"Bounded" isn't proved.** At `max_states` the search just ends. `assert_proved()` fails then, so
   use it rather than looking for the absence of an error.
