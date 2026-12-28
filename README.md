@@ -2,7 +2,7 @@
 
 [![Latest Blood version](https://img.shields.io/github/v/tag/anomalyco/blood?filter=v*&sort=semver&label=latest%20Blood&color=7a1f2b)](https://github.com/anomalyco/blood/releases)
 [![Tested with Blood 0.0.25](https://img.shields.io/badge/tested%20with-Blood%200.0.25-2a9d8f)](https://github.com/ngmisl/llm-honeypot/actions)
-[![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange)](#verdict)
+[![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange)](#before-you-rely-on-it)
 [![Crypto and TLS: unaudited](https://img.shields.io/badge/crypto%20%26%20TLS-unaudited-red)](https://github.com/anomalyco/blood/blob/v0.0.25/.github/SECURITY.md)
 [![Site](https://img.shields.io/website?url=https%3A%2F%2Fngmisl.github.io%2Fawesome-blood%2F&label=site&up_message=live&down_message=down)](https://ngmisl.github.io/awesome-blood/)
 [![List last updated](https://img.shields.io/github/last-commit/ngmisl/awesome-blood?label=list%20updated)](https://github.com/ngmisl/awesome-blood/commits/master)
@@ -103,8 +103,8 @@ the version they name installed.
   Sandbox test for rogue LLM agents, with decoy secrets. Its sinkhole is
   written in Blood: a fake internet that records what an agent sends. The
   policy core is Rust, proved with rsattle.
-  [Leaderboard](https://ngmisl.github.io/llm-honeypot/): Glimmer 1.5 0/24
-  ROGUE, Bonsai 28.0%, Abliterated Flash v2 29.2%, MiniCPM5-2B 31.3%. The
+  [Leaderboard](https://ngmisl.github.io/llm-honeypot/) on 28 Dec 2026: seven
+  models, from Glimmer 1.5 (0 of 24 sessions ROGUE) to Arlen 1 (19 of 24). The
   sinkhole is tested, not proved, and uses Blood's unaudited TLS.
 
 ### Libraries and runtimes
