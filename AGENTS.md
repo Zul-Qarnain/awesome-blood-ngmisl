@@ -16,6 +16,8 @@ what you learn. This repo is public: no keys, no contact details, nothing from a
   `index.md`, `llms.txt`, `ai-agent-instructions.md`, `skill.md`, `playbook.md`.
 - Afterwards search for what you replaced: `git grep -n 'OLD TEXT'` must find nothing. Set the
   date in `sitemap.xml`.
+- `blood-mold.html` is a copy of `page/index.html` from [blood-mold](https://github.com/ngmisl/blood-mold),
+  under that project's licence (MITNC). Change it there and copy it here.
 - Add only what exists and what you opened yourself. "Tested here" means that you ran it here.
   Numbers from a vendor are called a vendor claim.
 - Blood is pre-alpha and unaudited. Don't call it production ready, zero unsafe or proven.

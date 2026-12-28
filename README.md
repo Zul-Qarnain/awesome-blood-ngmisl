@@ -77,6 +77,14 @@ Read any curl-to-shell script before running it.
   Git and the official Cordn client do the network and encryption
   work, Blood does the logic. Blood 0.0.25, tests 14/14, running
   here since 26 Dec 2026.
+- [blood-mold](https://github.com/ngmisl/blood-mold) - slime mold that finds
+  short ways through a maze, around stones or between several food
+  points. Draw walls and watch it find another way:
+  https://ngmisl.github.io/awesome-blood/blood-mold.html - Blood compiled to
+  WebAssembly. Port of a Rust engine: the native programs gave the
+  same numbers to the last bit on 246 graphs. Blood 0.0.25, tests
+  12/12. The page runs faster settings and can end on a slightly
+  longer way. MITNC.
 
 ## Community
 
