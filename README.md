@@ -88,6 +88,11 @@ the version they name installed.
   the page is Blood compiled to WebAssembly. Its Rust original gave the same
   numbers to the last bit on 246 graphs. The page runs faster settings and can
   end on a slightly longer way. Blood 0.0.25, 12 of 12 tests pass here. MITNC.
+- [blood-pdf](https://github.com/ngmisl/blood-pdf) by ngmisl -
+  Reads PDFs for language models: first a map of the file, then a word search,
+  then only the pages needed, as clean text. Leaves out text that a person would
+  not see, and shows it on request. On 308 manuals it found 99.9% of the words
+  that pdftotext finds. No scans, no encrypted files. MITNC.
 - [cordn-connector](https://github.com/ngmisl/cordn-connector) by ngmisl -
   Bot that posts GitHub repository updates to a Cordn chat, this list's
   updates included. Git and the official Cordn client do the network and
