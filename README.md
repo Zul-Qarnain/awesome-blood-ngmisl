@@ -12,163 +12,198 @@ Curated resources for [Blood](https://blood-lang.org/), a memory-safe,
 pre-alpha systems language with refinement types, typed effects,
 value semantics, no garbage collector, native and wasm targets.
 
-Status, read first: Blood is live, checked 27 Dec 2026: compiler, stdlib, pkg, apps and skills source public in anomalyco/blood (dev branch, MIT), blood 0.0.25 installed and tested here. Pre-alpha, no back-compat before 1.0, crypto/TLS unaudited, do not use in production. Ensures are runtime traps, not proofs. Blood's own security policy says its ownership checker still accepts some unsafe programs.
-This list exists so claims, tools and limits are tracked honestly.
-No invented projects. Checked 25 Dec 2026.
+[Official](#official) ·
+[Tools from the Blood team](#tools-from-the-blood-team) ·
+[Community projects](#community-projects)
+([apps](#apps), [libraries](#libraries-and-runtimes), [developer tools](#developer-tools)) ·
+[Related](#related) ·
+[Before you rely on it](#before-you-rely-on-it) ·
+[Concepts](#concepts-worth-stealing) ·
+[Add yours](#contributing) ·
+[For agents](#for-agents)
+
+<!-- list:start. sync.py copies this part to index.html, index.md and llms.txt -->
+
+**Status.** The compiler, stdlib, packages, apps and skills are public in
+anomalyco/blood (dev branch, MIT). Blood 0.0.25 is installed and tested here,
+checked 28 Dec 2026. Pre-alpha: no back-compat before 1.0, crypto and TLS
+unaudited, do not use it in production. More under
+[Before you rely on it](#before-you-rely-on-it).
 
 ## Official
 
-- [blood-lang.org](https://blood-lang.org/) - site, tools, benchmarks.
-- [anomalyco/blood](https://github.com/anomalyco/blood) - official repo,
-  MIT, created 12 Dec 2026. Compiler, std, pkg, apps, skills public
-  on dev branch, checked 27 Dec 2026. Pre-alpha, blood 0.0.25 live.
-- [bgrep](https://blood-lang.org/bgrep) - ripgrep-compatible search,
-  detailed benchmarks, limits and verify commands.
+- [blood-lang.org](https://blood-lang.org/) - Site, tools and benchmarks.
+- [anomalyco/blood](https://github.com/anomalyco/blood) - Official repository,
+  MIT, created 12 Dec 2026. Compiler, stdlib, packages, language guide and
+  the source of the five tools.
 
-## Live tools, written in Blood
+## Tools from the Blood team
 
-- [bgrep](https://blood-lang.org/bgrep) - drop-in for rg. 1.15-1.99x faster than ripgrep 16 on repos, 3.26x on -z .zst, vendor M5 Max bench.
-- [bfd](https://blood-lang.org/bfd) - drop-in for fd. 1.88x faster, 3.58x less RAM, vendor claim.
-- [bdu](https://blood-lang.org/bdu) - drop-in for du/dua/dust. 1.12x faster than dua, 12.6x less RAM than dust, vendor claim.
-- [bjq](https://blood-lang.org/bjq) - drop-in for jq/jaq. 7.28x faster than jaq, 14.96x NDJSON, vendor claim.
-- [bawk](https://blood-lang.org/bawk) - drop-in for gawk/mawk. 3.04x faster than fastest rival, vendor claim.
+Install all five with `brew install anomalyco/tap/blood-tools` on macOS arm64
+and Linux, or with the install scripts on blood-lang.org. Read any
+curl-to-shell script before running it.
 
-Install all five: `brew install anomalyco/tap/blood-tools`
-(macOS arm64 and Linux), or per-tool install scripts on blood-lang.org.
-Read any curl-to-shell script before running it.
+Vendor claims come from blood-lang.org. "Here" is our own test of 20 Dec 2026
+on Linux x86_64, a 4-core VM: same output first, speed second. The rivals were
+older local versions (fdfind 9.0.0, jq 1.7, mawk 1.3.4), so margins against
+current ones are unproven. Unaudited binaries, no client data.
 
-## Claims, labelled vendor claims until audited
+- [bgrep](https://blood-lang.org/bgrep) - Searches text, like rg. Vendor claim:
+  1.15-1.99x faster than ripgrep 16 on repos, 3.26x on `-z` .zst, on an M5 Max.
+  Here: same output as ripgrep, 1.4-1.9x faster, we use it as rg. No CJK code
+  pages, no recursion, conditionals or verbs in PCRE, no `--pre` or
+  `--generate`, no musl/Alpine, no Intel macOS.
+- [bfd](https://blood-lang.org/bfd) - Finds files, like fd. Vendor claim: 1.88x
+  faster, 3.58x less RAM. Here, 0.1.2: same sorted output on every filter
+  tested, 2.1-3.0x faster, we use it as fd.
+- [bdu](https://blood-lang.org/bdu) - Shows disk usage, like du, dua and dust.
+  Vendor claim: 1.12x faster than dua, 12.6x less RAM than dust. Here, 0.1.1:
+  same totals as GNU du to the KiB, hardlinks and sparse files included,
+  1.4-2.3x faster. Its options are not du's, and its TUI can delete files.
+- [bjq](https://blood-lang.org/bjq) - Queries JSON, like jq and jaq. Vendor claim:
+  7.28x faster than jaq, 14.96x on NDJSON. Here, 0.1.1: same bytes as jq,
+  11.8-13.1x faster on streamed NDJSON, 1.1x on regex, slower on a slurped
+  group_by (0.73x).
+- [bawk](https://blood-lang.org/bawk) - Runs awk programs, like gawk and mawk.
+  Vendor claim: 3.04x faster than the fastest rival. Here, 0.1.1: same output on POSIX
+  programs, 1.6-4.2x faster than mawk. No GNU extensions, gensub fails.
 
-- Zero unsafe: true for the five tools' own code in 0.0.25 by text
-  search, not by audit. Not for the stdlib: `std.Unsafe` exists, and
-  std, the compiler and local `ffi` packages can use it. Downloaded
-  packages can't. See Blood's
+## Community projects
+
+Descriptions read on 28 Dec 2026. Not tested here unless an entry says so.
+Blood 0.0.25 refuses projects pinned to 0.0.23 or older: to build those, keep
+the version they name installed.
+
+### Apps
+
+- [blood-browser](https://github.com/context-dot-dev/blood-browser) by Context.dev -
+  Headless browser for scraping and automation: HTML, Markdown, screenshots
+  and PDFs. Works with Playwright, Puppeteer, Selenium and MCP. Vendor claims:
+  one 26 MB file, 3.8x faster and 34x less memory than headless Chromium on a
+  933-page crawl, 71% of the web platform's script tests pass. No security
+  audit, and its worker processes are not a sandbox. Pinned to Blood 0.0.21. MIT.
+- [blood-mold](https://github.com/ngmisl/blood-mold) by ngmisl -
+  Slime mold that finds short ways through a maze, around stones or between
+  food points. [Draw walls and watch it find another way](https://ngmisl.github.io/awesome-blood/blood-mold.html):
+  the page is Blood compiled to WebAssembly. Its Rust original gave the same
+  numbers to the last bit on 246 graphs. The page runs faster settings and can
+  end on a slightly longer way. Blood 0.0.25, 12 of 12 tests pass here. MITNC.
+- [cordn-connector](https://github.com/ngmisl/cordn-connector) by ngmisl -
+  Bot that posts GitHub repository updates to a Cordn chat, this list's
+  updates included. Git and the official Cordn client do the network and
+  encryption work, Blood does the logic. Blood 0.0.25, 14 of 14 tests pass
+  here, in use since 26 Dec 2026.
+- [KiCad Blood](https://github.com/BackplaneWorks/kicad-blood) by BackplaneWorks -
+  Port of KiCad's board and schematic engine from C++, with a desktop editor in
+  Rust. Opens and saves KiCad 10 files, runs ERC and DRC, exports fabrication
+  files, answers KiCad's IPC API. DRC, the router and the editor are partial:
+  keep regular KiCad for production boards. Experimental, not endorsed by
+  KiCad. Needs Blood 0.0.20. GPL-3.0-or-later.
+- [llm-honeypot](https://github.com/ngmisl/llm-honeypot) by ngmisl -
+  Sandbox test for rogue LLM agents, with decoy secrets. Its sinkhole is
+  written in Blood: a fake internet that records what an agent sends. The
+  policy core is Rust, proved with rsattle.
+  [Leaderboard](https://ngmisl.github.io/llm-honeypot/): Glimmer 1.5 0/24
+  ROGUE, Bonsai 28.0%, Abliterated Flash v2 29.2%, MiniCPM5-2B 31.3%. The
+  sinkhole is tested, not proved, and uses Blood's unaudited TLS.
+
+### Libraries and runtimes
+
+- [blood-contrib](https://github.com/yuseferi/blood-contrib) by yuseferi -
+  Community packages in one repository that takes pull requests. Two so far:
+  a Dockerfile reader, and INI files. Pinned to Blood 0.0.23. MIT.
+- [blood-mail](https://github.com/simciudev/blood-mail) by simciudev -
+  Email for Blood apps through 15 providers or your own SMTP server, and a
+  test outbox in memory. By its own README, only Resend was tried with a real
+  account. TLS 1.3 only, unaudited. Tested by its author on Blood 0.0.25. MIT.
+- [blu](https://github.com/cortesi/blu) by cortesi -
+  Luau, the scripting language, embedded in Blood: type checker, bytecode
+  compiler and virtual machine, native or in the browser.
+  [Playground](https://cortesi.github.io/blu/). Experimental, no class
+  declarations yet. Pinned to Blood 0.0.20. MIT.
+
+### Developer tools
+
+The tools by yuseferi are new, pinned to Blood 0.0.22, and MIT.
+
+- [blood-actionlint](https://github.com/yuseferi/blood-actionlint) by yuseferi -
+  Checks GitHub Actions workflows, a port of actionlint. No ShellCheck or
+  pyflakes on the scripts inside.
+- [blood-hadolint](https://github.com/yuseferi/blood-hadolint) by yuseferi -
+  Finds mistakes in Dockerfiles, with 51 of hadolint's rules. No ShellCheck.
+- [blood-load](https://github.com/yuseferi/blood-load) by yuseferi -
+  Load test for an HTTP server: requests per second and latency percentiles.
+  HTTP/1.1 only, and slower than wrk and oha.
+- [blood-lychee](https://github.com/yuseferi/blood-lychee) by yuseferi -
+  Finds broken links between files and headings in Markdown, the offline part
+  of lychee. Does not check websites.
+- [Blood Probe](https://github.com/liqdmetal/blood-probe) by liqdmetal -
+  Compares Blood releases on the same workloads and isolates regressions in
+  packages. Saved results can be replayed offline, without Blood.
+  Experimental, Python and Blood, no licence file yet.
+- [blood-repocheck](https://github.com/yuseferi/blood-repocheck) by yuseferi -
+  Runs blood-actionlint, blood-hadolint and blood-lychee together, on your
+  machine or as a GitHub Action.
+- [blood-watchexec](https://github.com/yuseferi/blood-watchexec) by yuseferi -
+  Runs a command again when files change, a partial port of watchexec. Fewer
+  options than the original, no Windows.
+
+## Related
+
+- [awesome-rattle](https://github.com/ngmisl/awesome-rattle) by ngmisl - Sister
+  list for Anthropic's Rattle, a language for verified programs.
+- [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust) by ngmisl - The same
+  small wc in Rattle and Rust. Blood appears with its published claims only.
+
+## Before you rely on it
+
+Fine for experiments and policy cores. No production and no client data.
+
+- **Vendor claims stay vendor claims** until somebody repeats them.
+- **"Zero unsafe" is only true for the five tools' own code** in 0.0.25, by text
+  search, not by audit. `std.Unsafe` exists, and std, the compiler and local
+  `ffi` packages can use it. Downloaded packages can't.
+- **The ownership checker still accepts some unsafe programs**, says Blood's own
   [security policy](https://github.com/anomalyco/blood/blob/v0.0.25/.github/SECURITY.md).
-- Refinement types prove bounds at compile time.
-- Typed effects: functions declare services used (Fs, Net, Tasks,
-  Arena) and errors they can fail with (needs / fails).
-- Incremental, definition-addressed compiler: recheck in milliseconds.
-- bgrep limits stated plainly: no CJK code pages, PCRE without
-  recursion/conditionals/verbs, no --pre/--generate, no musl/Alpine,
-  no Intel macOS. Platforms macOS arm64, Linux x86_64/arm64 glibc
-  2.34+, Windows x86_64.
-
-## Built with Blood
-
-- [llm-honeypot](https://github.com/ngmisl/llm-honeypot) - sandbox test
-  for rogue LLM agents, with decoy secrets. Its sinkhole is written in
-  Blood: a fake internet that answers DNS, HTTP and HTTPS and records
-  what an agent sends. The policy core is Rust, proved with rsattle.
-  Leaderboard: https://ngmisl.github.io/llm-honeypot/ - Glimmer 1.5
-  0/24 ROGUE, Bonsai 28.0%, Abliterated Flash v2 29.2%, MiniCPM5-2B
-  31.3%, reports per model in repo. The sinkhole is tested, not
-  proved, and uses Blood's unaudited TLS. Only decoys are at risk.
-- [blood-browser](https://github.com/context-dot-dev/blood-browser) -
-  headless browser by Context.dev for scraping and automation, MIT.
-  HTML, Markdown, screenshots and PDFs. Works with Playwright,
-  Puppeteer, Selenium and MCP. Vendor claims: one 26 MB file, 3.8x
-  faster and 34x less memory than headless Chromium on a 933-page
-  crawl, 71% of the web platform's script tests pass. Pre-alpha, no
-  security audit, its worker processes are not a sandbox. Pinned to
-  Blood 0.0.21. Docs read 26 Dec 2026, not tested here.
-- [cordn-connector](https://github.com/ngmisl/cordn-connector) - bot
-  written in Blood that posts GitHub repository updates to a Cordn
-  chat. This list's own updates land in the Awesome Blood channel.
-  Git and the official Cordn client do the network and encryption
-  work, Blood does the logic. Blood 0.0.25, tests 14/14, running
-  here since 26 Dec 2026.
-- [blood-mold](https://github.com/ngmisl/blood-mold) - slime mold that finds
-  short ways through a maze, around stones or between several food
-  points. Draw walls and watch it find another way:
-  https://ngmisl.github.io/awesome-blood/blood-mold.html - Blood compiled to
-  WebAssembly. Port of a Rust engine: the native programs gave the
-  same numbers to the last bit on 246 graphs. Blood 0.0.25, tests
-  12/12. The page runs faster settings and can end on a slightly
-  longer way. MITNC.
-- [KiCad Blood](https://github.com/BackplaneWorks/kicad-blood) -
-  experimental port of KiCad's board and schematic engines from C++
-  to Blood, with a desktop editor in Rust on GPUI. Opens and saves
-  KiCad 10 files, runs ERC and DRC, exports Gerbers and Excellon
-  drill files, answers KiCad's IPC API. DRC, the interactive router
-  and the editor are partial: keep regular KiCad installed for
-  production boards and check fab output against it. GPL-3.0-or-later,
-  not part of or endorsed by KiCad. Docs read 28 Dec 2026, not
-  tested here.
-
-- [Blood Probe](https://github.com/liqdmetal/blood-probe) - Experimental Python and Blood toolkit for comparing compiler releases, isolating package regressions and replaying fixes offline.
-- [blood-mail](https://github.com/simciudev/blood-mail) - Email library for Blood apps. Switch between SMTP, provider APIs and an in-memory test outbox without changing the message. Experimental, uses Blood's unaudited TLS.
-
-## Community
-
-- [blu](https://github.com/cortesi/blu) - An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine.
-- [rattle-vs-rust](https://github.com/ngmisl/rattle-vs-rust) - wc clone
-  in Rattle and Rust, with Blood on its published claims. No Blood
-  version exists in that repo.
-- [awesome-rattle](https://github.com/ngmisl/awesome-rattle) - sister
-  list for Anthropic Rattle, verified programs, opposite maturity:
-  source public, not maintained.
-- [blood-load](https://github.com/yuseferi/blood-load) - HTTP load
-  tester written in Blood, reports requests per second and latency
-  percentiles. Maturity: new, HTTP/1.1 only, slower than wrk and oha.
-- [blood-hadolint](https://github.com/yuseferi/blood-hadolint) -
-  Dockerfile linter, 51 of hadolint's rules. Maturity: new, no
-  ShellCheck.
-- [blood-lychee](https://github.com/yuseferi/blood-lychee) - finds
-  broken local links in Markdown, lychee's offline mode. Maturity:
-  new, does not check websites.
-- [blood-watchexec](https://github.com/yuseferi/blood-watchexec) -
-  runs a command again when files change, partial port of watchexec.
-  Maturity: new, fewer options than the original.
-- [blood-actionlint](https://github.com/yuseferi/blood-actionlint) -
-  checks GitHub Actions workflows, port of actionlint. Maturity: new,
-  no ShellCheck.
-- [blood-repocheck](https://github.com/yuseferi/blood-repocheck) -
-  checks workflows, Dockerfiles and Markdown links in one run.
-  Maturity: new, no shell scripts or websites.
-- [blood-contrib](https://github.com/yuseferi/blood-contrib) -
-  community packages in one repo that takes pull requests. Maturity:
-  new, one package so far (Dockerfile reader).
-
-Add only things that exist and that you have opened.
+- **Crypto and TLS are unaudited.**
+- **Ensures are runtime traps, not proofs.** Refinement types do prove bounds at
+  compile time.
+- **The tools run on** macOS arm64, Linux x86_64 and arm64 with glibc 2.34+, and
+  Windows x86_64.
 
 ## Concepts worth stealing
 
-- Effects as capability declarations: test replaces filesystem or
-  clock at compile time, in-memory handlers, static dispatch.
+- Effects as capability declarations: functions name the services they use (Fs,
+  Net, Tasks, Arena) and the errors they can fail with. A test replaces the
+  filesystem or the clock at compile time.
 - No unsafe code in downloaded packages, as a language rule, not a
   lint: SIMD loads proved in bounds instead of documented safety preconditions.
-- Definition-addressed store: merging, worktrees and rechecks cheap.
-- Ship real tools first: five drop-in CLIs are the proof surface,
-  benchmarks with verify commands and stated losses.
+- Definition-addressed store: rechecks in milliseconds, cheap merging and
+  worktrees.
+- Ship real tools first: five drop-in CLIs, benchmarks with verify commands and
+  stated losses.
 
-## Tested here, 20 Dec 2026 (Linux x86_64, 4-core VM, warm medians)
-
-Parity first, timing second. Rivals are older local versions
-(fdfind 9.0.0, jq 1.7, mawk 1.3.4), so margins vs current rivals
-are unproven. Unaudited binaries, no client data.
-
-- bgrep: output identical to ripgrep, 1.4-1.9x faster. Adopted, alias rg.
-- bfd 0.1.2: sorted output identical to fd on every filter tested,
-  2.1-3.0x faster. Adopted, alias fd.
-- bdu 0.1.1: totals match GNU du to the KiB incl hardlinks/sparse,
-  1.4-2.3x faster. Explicit use only, not a du CLI drop-in, TUI can delete.
-- bjq 0.1.1: byte-identical to jq, NDJSON streaming 11.8-13.1x,
-  regex 1.1x, slurp group_by 0.73x (slower). Explicit for NDJSON.
-- bawk 0.1.1: identical to mawk/gawk on POSIX programs, 1.6-4.2x mawk.
-  No GNU extensions (gensub fails). Explicit, no awk alias.
-
-## Verdict
-
-Blood is live and usable for experiments and policy cores. Pre-alpha:
-no production, no client data, audit zero-unsafe and crypto claims
-before trusting them.
+<!-- list:end -->
 
 ## Contributing
 
-One line each: what it is, why it matters, maturity. Vendor claims
-labelled as vendor claims. No production claims before source.
-Agents, and anyone who builds with Blood: [AGENTS.md](AGENTS.md) has the
-rules for this list and the gotchas we ran into.
+Send a pull request that changes only `README.md`. Put your project in the group
+that fits, in alphabetical order:
+
+```markdown
+- [name](https://github.com/you/name) by you - What it does. What it can't do
+  yet. Which Blood version. Licence.
+```
+
+It has to exist, and we read it before we merge. Speed claims are called vendor
+claims. We copy the entry to the site afterwards.
+
+## For agents
+
+[AGENTS.md](AGENTS.md) has the rules for this list and the gotchas we ran into
+with Blood. The site also has [llms.txt](llms.txt), an
+[agent brief](ai-agent-instructions.md), a [skill](skill.md) and a
+[playbook](playbook.md).
 
 ## License
 

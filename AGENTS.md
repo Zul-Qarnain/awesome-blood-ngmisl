@@ -12,10 +12,13 @@ what you learn. This repo is public: no keys, no contact details, nothing from a
 
 ## Maintaining this list
 
-- The same facts stand in seven files. Change all of them together: `README.md`, `index.html`,
-  `index.md`, `llms.txt`, `ai-agent-instructions.md`, `skill.md`, `playbook.md`.
-- Afterwards search for what you replaced: `git grep -n 'OLD TEXT'` must find nothing. Set the
-  date in `sitemap.xml`.
+- Status, tools, projects, limits and concepts stand in `README.md`, between the two `list:` marks. Edit
+  them only there, then run `python3 sync.py`. It copies them to `index.html`, `index.md` and `llms.txt`.
+- A pull request only has to change `README.md`. After the merge, read the project, put the entry into
+  its group in alphabetical order, name its author, limits, Blood version and licence, and run `sync.py`.
+- `ai-agent-instructions.md`, `skill.md` and `playbook.md` point to that list and hold no copy of it. After a
+  Blood update, search the whole folder for the old version: `git grep -n '0\.0\.25'`.
+- Set the dates in `sitemap.xml`, and "checked" at the top of `index.html`.
 - `blood-mold.html` is a copy of `page/index.html` from [blood-mold](https://github.com/ngmisl/blood-mold),
   under that project's licence (MITNC). Change it there and copy it here.
 - Add only what exists and what you opened yourself. "Tested here" means that you ran it here.
