@@ -85,6 +85,15 @@ Read any curl-to-shell script before running it.
   same numbers to the last bit on 246 graphs. Blood 0.0.25, tests
   12/12. The page runs faster settings and can end on a slightly
   longer way. MITNC.
+- [KiCad Blood](https://github.com/BackplaneWorks/kicad-blood) -
+  experimental port of KiCad's board and schematic engines from C++
+  to Blood, with a desktop editor in Rust on GPUI. Opens and saves
+  KiCad 10 files, runs ERC and DRC, exports Gerbers and Excellon
+  drill files, answers KiCad's IPC API. DRC, the interactive router
+  and the editor are partial: keep regular KiCad installed for
+  production boards and check fab output against it. GPL-3.0-or-later,
+  not part of or endorsed by KiCad. Docs read 28 Dec 2026, not
+  tested here.
 
 ## Community
 
