@@ -20,7 +20,8 @@ what you learn. This repo is public: no keys, no contact details, nothing from a
   Blood update, search the whole folder for the old version: `git grep -n '0\.0\.26'`.
 - Set the dates in `sitemap.xml`, and "checked" at the top of `index.html`.
 - `blood-mold.html` is a copy of `page/index.html` from [blood-mold](https://github.com/ngmisl/blood-mold),
-  under that project's licence (MITNC). Change it there and copy it here.
+  under that project's licence (MITNC). Change it there and copy it here, then put back the line with the
+  three icon links below its title: the icons (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) are only here.
 - Add only what exists and what you opened yourself. "Tested here" means that you ran it here.
   Numbers from a vendor are called a vendor claim.
 - Blood is pre-alpha and unaudited. Don't call it production ready, zero unsafe or proven.
