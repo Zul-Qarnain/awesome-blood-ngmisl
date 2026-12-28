@@ -80,7 +80,7 @@ Read any curl-to-shell script before running it.
 - [blood-mold](https://github.com/ngmisl/blood-mold) - slime mold that finds
   short ways through a maze, around stones or between several food
   points. Draw walls and watch it find another way:
-  https://ngmisl.github.io/blood-mold/page/ - Blood compiled to
+  https://ngmisl.github.io/awesome-blood/blood-mold.html - Blood compiled to
   WebAssembly. Port of a Rust engine: the native programs gave the
   same numbers to the last bit on 246 graphs. Blood 0.0.25, tests
   12/12. The page runs faster settings and can end on a slightly
