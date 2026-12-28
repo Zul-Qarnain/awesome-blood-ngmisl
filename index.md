@@ -84,10 +84,8 @@ the version they name installed.
 - [llm-honeypot](https://github.com/ngmisl/llm-honeypot) by ngmisl -
   Sandbox test for rogue LLM agents, with decoy secrets. Its sinkhole is
   written in Blood: a fake internet that records what an agent sends. The
-  policy core is Rust, proved with rsattle.
-  [Leaderboard](https://ngmisl.github.io/llm-honeypot/): Glimmer 1.5 0/24
-  ROGUE, Bonsai 28.0%, Abliterated Flash v2 29.2%, MiniCPM5-2B 31.3%. The
-  sinkhole is tested, not proved, and uses Blood's unaudited TLS.
+  policy core is Rust, proved with rsattle. The sinkhole is tested, not proved,
+  and uses Blood's unaudited TLS.
 
 ### Libraries and runtimes
 
