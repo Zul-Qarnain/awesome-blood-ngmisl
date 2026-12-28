@@ -23,6 +23,8 @@ No invented projects. Checked 25 Dec 2026.
 - [cordn-connector](https://github.com/ngmisl/cordn-connector): bot in Blood that posts GitHub repository updates to a Cordn chat, this list's updates included. Git and the official Cordn client do network and encryption, Blood does the logic. Blood 0.0.25, tests 14/14, running since 26 Dec 2026.
 - [blood-mold](https://github.com/ngmisl/blood-mold): slime mold that finds short ways through a maze, around stones or between several food points. Live page https://ngmisl.github.io/awesome-blood/blood-mold.html is Blood compiled to WebAssembly. Port of a Rust engine: the native programs gave the same numbers to the last bit on 246 graphs. Blood 0.0.25, tests 12/12. The page runs faster settings and can end on a slightly longer way. MITNC.
 - [KiCad Blood](https://github.com/BackplaneWorks/kicad-blood): experimental port of KiCad's board and schematic engines from C++ to Blood, desktop editor in Rust on GPUI. Opens and saves KiCad 10 files, ERC and DRC, Gerber and Excellon export, KiCad IPC API. DRC, router and editor partial: keep regular KiCad for production boards. GPL-3.0-or-later, not endorsed by KiCad. Docs read 28 Dec 2026, not tested here.
+- [Blood Probe](https://github.com/liqdmetal/blood-probe) - Experimental Python and Blood toolkit for comparing compiler releases, isolating package regressions and replaying fixes offline.
+- [blood-mail](https://github.com/simciudev/blood-mail) - Email library for Blood apps. Switch between SMTP, provider APIs and an in-memory test outbox without changing the message. Experimental, uses Blood's unaudited TLS.
 
 ## Tested here, 20 Dec 2026 (Linux x86_64, 4-core VM, warm medians)
 

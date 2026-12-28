@@ -95,6 +95,9 @@ Read any curl-to-shell script before running it.
   not part of or endorsed by KiCad. Docs read 28 Dec 2026, not
   tested here.
 
+- [Blood Probe](https://github.com/liqdmetal/blood-probe) - Experimental Python and Blood toolkit for comparing compiler releases, isolating package regressions and replaying fixes offline.
+- [blood-mail](https://github.com/simciudev/blood-mail) - Email library for Blood apps. Switch between SMTP, provider APIs and an in-memory test outbox without changing the message. Experimental, uses Blood's unaudited TLS.
+
 ## Community
 
 - [blu](https://github.com/cortesi/blu) - An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler and virtual machine.
