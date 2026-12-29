@@ -116,6 +116,11 @@ by ngmisl follow the latest Blood, and their tests passed here with 0.0.26.
 - [blood-contrib](https://github.com/yuseferi/blood-contrib) by yuseferi -
   Community packages in one repository that takes pull requests. Two so far:
   a Dockerfile reader, and INI files. Pinned to Blood 0.0.23. MIT.
+- [blood-instructor](https://github.com/Zul-Qarnain/blood-instructor) by Zul-Qarnain -
+  Structured extraction for Blood agents: define a schema, call an
+  OpenAI-compatible model, validate the JSON reply, and retry with the
+  exact validation errors. No live model tested yet; 10 offline tests.
+  Pinned to Blood 0.0.26. MIT.
 - [blood-mail](https://github.com/simciudev/blood-mail) by simciudev -
   Email for Blood apps through 15 providers or your own SMTP server, and a
   test outbox in memory. By its own README, only Resend was tried with a real
