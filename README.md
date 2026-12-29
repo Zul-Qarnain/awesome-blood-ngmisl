@@ -151,6 +151,10 @@ The tools by yuseferi are new, pinned to Blood 0.0.22, and MIT.
 - [blood-watchexec](https://github.com/yuseferi/blood-watchexec) by yuseferi -
   Runs a command again when files change, a partial port of watchexec. Fewer
   options than the original, no Windows.
+- [z99wE/BloodKit](https://github.com/z99wE/BloodKit) by z99wE -
+  Packages Blood code as WebAssembly npm modules with JS/TS bindings, ABI
+  checks and CI release validation. JS/TS tool for Blood, MIT, no Blood version
+  pinned; tested locally with node --test (13 pass) on 29 Dec 2026.
 
 ## Related
 
