@@ -122,6 +122,11 @@ by ngmisl follow the latest Blood, and their tests passed here with 0.0.26.
 - [blood-contrib](https://github.com/yuseferi/blood-contrib) by yuseferi -
   Community packages in one repository that takes pull requests. Two so far:
   a Dockerfile reader, and INI files. Pinned to Blood 0.0.23. MIT.
+- [blood-instructor](https://github.com/Zul-Qarnain/blood-instructor) by Zul-Qarnain -
+  Gets clean data out of a language model: you describe the fields, it checks
+  the JSON reply and asks again with the exact errors. For OpenAI-compatible
+  servers. By its own README no live model tested yet. Its length limits count
+  bytes, not letters. 10 of 10 tests pass here. Pinned to Blood 0.0.26. MIT.
 - [blood-mail](https://github.com/simciudev/blood-mail) by simciudev -
   Email for Blood apps through 15 providers or your own SMTP server, and a
   test outbox in memory. By its own README, only Resend was tried with a real
@@ -141,6 +146,12 @@ The tools by yuseferi are new, pinned to Blood 0.0.22, and MIT.
   pyflakes on the scripts inside.
 - [blood-hadolint](https://github.com/yuseferi/blood-hadolint) by yuseferi -
   Finds mistakes in Dockerfiles, with 51 of hadolint's rules. No ShellCheck.
+- [BloodKit](https://github.com/z99wE/BloodKit) by z99wE -
+  Checks WebAssembly packages before they go to npm: missing files, size,
+  changed functions. Also packs Blood code as an npm module with types, for
+  functions that take numbers, bytes or text and need nothing from the host.
+  Needs Node.js 20. 13 of 13 tests pass here, and it packed its own Blood
+  example with 0.0.26, although that is pinned to 0.0.23. MIT.
 - [blood-load](https://github.com/yuseferi/blood-load) by yuseferi -
   Load test for an HTTP server: requests per second and latency percentiles.
   HTTP/1.1 only, and slower than wrk and oha.
