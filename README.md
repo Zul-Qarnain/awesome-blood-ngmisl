@@ -70,7 +70,7 @@ current ones are unproven. Unaudited binaries, no client data.
 
 ## Community projects
 
-Descriptions read on 28 Dec 2026. Not tested here unless this page says so.
+Descriptions read on 28 and 29 Dec 2026. Not tested here unless this page says so.
 
 **Which Blood?** Version 0.0.26 refuses every project pinned to an older one. To
 build such a project, keep the version its entry names installed. The projects
@@ -95,6 +95,12 @@ by ngmisl follow the latest Blood, and their tests passed here with 0.0.26.
   then only the pages needed, as clean text. Leaves out text that a person would
   not see, and shows it on request. On 308 manuals it found 99.9% of the words
   that pdftotext finds. No scans, no encrypted files. MITNC.
+- [BloodRawr](https://github.com/Ennyw/bloodrawr) by Ennyw -
+  Archive manager in a native window, and a joke about free trials that never
+  end. Opens RAR, 7z, ZIP and TAR, makes ZIPs. 1.4 MB on Windows, 3.6 MB on
+  Linux. The window is Blood, the C library libarchive reads the archives. No
+  passwords, and the Windows download isn't signed. By its own README not yet
+  tried on Windows 11 or a real Linux desktop. Made with Blood 0.0.25, not pinned. MIT.
 - [cordn-connector](https://github.com/ngmisl/cordn-connector) by ngmisl -
   Bot that posts GitHub repository updates to a Cordn chat, this list's
   updates included. Git and the official Cordn client do the network and
